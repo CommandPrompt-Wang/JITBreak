@@ -46,6 +46,18 @@ Single-page card layout:
   </tr>
 </table>
 
+## Effect screenshots
+
+Once rooted: `adb shell` gets uid 0, the SukiSU-Nova manager works, and Vector (an Xposed framework) injects into app processes normally.
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="440" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" height="400" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova manager</sub></td>
+    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" height="400" alt="Vector manager"></a><br><sub>Vector manager: "异常" (abnormal) means system_server cannot be injected, which is expected</sub></td>
+  </tr>
+</table>
+
 ## Exploit chain
 
 1. The exploit runs in the foreground `:exploit` process. The dedicated process avoids inheriting the UI process's loaded OpenCL runtime and keeps cred/SELinux modifications off the UI process.

@@ -46,6 +46,18 @@ app 加载的模块是上游的完整模块 `kernelsu_signed_selinux.ko`（构�
   </tr>
 </table>
 
+## 效果截图
+
+root 生效后：`adb shell` 取得 uid 0，SukiSU-Nova 管理器可用，Vector（Xposed 框架）的 app 进程注入正常工作。
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="440" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" height="400" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova 管理器</sub></td>
+    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" height="400" alt="Vector manager"></a><br><sub>Vector 管理器："异常"指无法注入 system_server，为预期现象</sub></td>
+  </tr>
+</table>
+
 ## 提权流程
 
 1. exploit 在 `:exploit` 前台进程中运行。独立进程避免继承 UI 进程已加载的 OpenCL 运行时，也让 cred/SELinux 修改不落在 UI 进程上。
