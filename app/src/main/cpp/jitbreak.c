@@ -32,7 +32,9 @@ Java_moe_lovefirefly_jitbreak_NativeProbe_isKernelSuLoaded(JNIEnv *env, jclass c
 JNIEXPORT jint JNICALL
 Java_moe_lovefirefly_jitbreak_NativeProbe_runExploit(JNIEnv *env, jclass clazz,
                                                      jstring cert, jstring ko,
-                                                     jstring ksud, jstring log)
+                                                     jstring ksud, jstring log,
+                                                     jstring mgr_pkg, jstring mgr_len,
+                                                     jstring mgr_sha)
 {
     (void) clazz;
     const char *c = (*env)->GetStringUTFChars(env, cert, NULL);
@@ -43,6 +45,17 @@ Java_moe_lovefirefly_jitbreak_NativeProbe_runExploit(JNIEnv *env, jclass clazz,
     if (c) setenv("JITBREAK_CERT", c, 1);
     if (k) setenv("JITBREAK_KO", k, 1);
     if (s) setenv("JITBREAK_KSUD", s, 1);
+    if (mgr_pkg) {
+        const char *p = (*env)->GetStringUTFChars(env, mgr_pkg, NULL);
+        const char *n = mgr_len ? (*env)->GetStringUTFChars(env, mgr_len, NULL) : NULL;
+        const char *h = mgr_sha ? (*env)->GetStringUTFChars(env, mgr_sha, NULL) : NULL;
+        if (p) setenv("JITBREAK_MGR_PKG", p, 1);
+        if (n) setenv("JITBREAK_MGR_CERT_LEN", n, 1);
+        if (h) setenv("JITBREAK_MGR_CERT_SHA", h, 1);
+        if (p) (*env)->ReleaseStringUTFChars(env, mgr_pkg, p);
+        if (n) (*env)->ReleaseStringUTFChars(env, mgr_len, n);
+        if (h) (*env)->ReleaseStringUTFChars(env, mgr_sha, h);
+    }
 
     pid_t pid = fork();
     if (pid == 0) {
@@ -58,6 +71,20 @@ Java_moe_lovefirefly_jitbreak_NativeProbe_runExploit(JNIEnv *env, jclass clazz,
         setvbuf(stderr, NULL, _IONBF, 0);
         char *argv[] = { "cl_root", NULL };
         int rc = cl_root_main(1, argv);
+        const char *pkg = getenv("JITBREAK_MGR_PKG");
+        const char *len = getenv("JITBREAK_MGR_CERT_LEN");
+        const char *sha = getenv("JITBREAK_MGR_CERT_SHA");
+        if (rc == 0 && pkg && len && sha && pkg[0]) {
+            char cmd[1024];
+            snprintf(cmd, sizeof(cmd),
+                     "/data/adb/ksud manager add '%s' %s %s"
+                     " && /data/adb/ksud manager set-enabled true",
+                     pkg, len, sha);
+            printf("manager register: %s\n", cmd);
+            fflush(stdout);
+            execl("/system/bin/sh", "sh", "-c", cmd, (char *) NULL);
+            _exit(127);
+        }
         _exit(rc);
     }
 

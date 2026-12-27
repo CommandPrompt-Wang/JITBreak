@@ -67,6 +67,7 @@ Once rooted: `adb shell` gets uid 0, the SukiSU-Nova manager works, and Vector (
 3. The CVE-2023-6241 JIT grow race establishes arbitrary physical read/write; the cred scan matches the current UID via `getuid()`, then writes uid/gid/caps into the process's own cred.
 4. The app domain's zygote seccomp policy blocks `add_key`/`finit_module`. The exploit locates its own `task_struct` (size `0x1140` on this kernel, seccomp field at `+0xaa8`), confirms `seccomp.mode == 2`, clears `TIF_SECCOMP`, and zeroes the mode; candidates with a mismatched mode are skipped, and adjacent tasks are never touched.
 5. `add_key` adds the signing certificate to builtin_trusted_keys; `finit_module` loads the complete module (the upstream `kernelsu_signed_selinux.ko`, stored as the asset `kernelsu_signed.ko`) with `allow_shell=1`; `ksud` is written to `/data/adb/ksud`.
+6. The exploit child then calls `ksud manager add` as root, registering the installed manager as a dynamic manager with the app's own signing certificate, and runs `ksud manager set-enabled true`. The registration lives only in kernel memory and disappears with the module on reboot, so every fresh exploit run redoes it; if the manager is installed after the exploit, the next exploit run catches up.
 
 If a single run fails (`no PTE page found`, `cred not found`, `done`, or early child exit), the log is cleared and the exploit re-forked, up to 6 times; each round checks whether the module is already loaded. The whole flow produces no kernel panic.
 
@@ -90,7 +91,7 @@ Install and register:
 
 1. Run "One-tap root"; the app writes the uapi 7 `ksud` to `/data/adb/ksud`.
 2. Uninstall the installed official SukiSU-Nova manager (the official signature and the JITBreak signature cannot be installed over each other) and install the JITBreak-specific APK.
-3. Register the manager as a dynamic manager over adb:
+3. (the manual pre-0.1.4 way) Register the manager as a dynamic manager over adb:
 
    ```powershell
    adb shell 'su -c "/data/adb/ksud manager add com.sukisu.nova 835 9c537bc759003ca6fdeabcd507caf09ec4bd0c5bdbc9faa36eb747215aa21847 && /data/adb/ksud manager set-enabled true"'
