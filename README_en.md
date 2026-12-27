@@ -52,9 +52,11 @@ Once rooted: `adb shell` gets uid 0, the SukiSU-Nova manager works, and Vector (
 
 <table>
   <tr>
-    <td align="center" valign="top"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="440" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
-    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" height="400" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova manager</sub></td>
-    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" height="400" alt="Vector manager"></a><br><sub>Vector manager: "异常" (abnormal) means system_server cannot be injected, which is expected</sub></td>
+    <td colspan="2" align="center"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="600" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" width="260" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova manager</sub></td>
+    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" width="260" alt="Vector manager"></a><br><sub>Vector manager: "异常" (abnormal) means system_server cannot be injected, which is expected</sub></td>
   </tr>
 </table>
 

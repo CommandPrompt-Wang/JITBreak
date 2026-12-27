@@ -52,9 +52,11 @@ root 生效后：`adb shell` 取得 uid 0，SukiSU-Nova 管理器可用，Vector
 
 <table>
   <tr>
-    <td align="center" valign="top"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="440" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
-    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" height="400" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova 管理器</sub></td>
-    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" height="400" alt="Vector manager"></a><br><sub>Vector 管理器："异常"指无法注入 system_server，为预期现象</sub></td>
+    <td colspan="2" align="center"><a href="docs/screenshot-shell.png"><img src="docs/screenshot-shell.png" width="600" alt="adb shell root"></a><br><sub>adb shell 'su -c id'</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshot-sukisu.png"><img src="docs/screenshot-sukisu.png" width="260" alt="SukiSU Nova"></a><br><sub>SukiSU-Nova 管理器</sub></td>
+    <td align="center" valign="top"><a href="docs/vector-manager.png"><img src="docs/vector-manager.png" width="260" alt="Vector manager"></a><br><sub>Vector 管理器："异常"指无法注入 system_server，为预期现象</sub></td>
   </tr>
 </table>
 
